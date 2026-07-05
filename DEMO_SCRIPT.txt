@@ -1,0 +1,38 @@
+[0:00 — HOOK]
+Designing a workout and recovery routine online often leaves users choosing between generic planners or plans that push them past their physical limits without checking safety constraints. 
+My project, FitTrack, solves this by providing an intelligent, secure, and safety-guided agentic assistant.
+
+[0:20 — WHAT IT IS]
+FitTrack is a multi-agent application developed on the Google Agent Development Kit framework under the Concierge Agents track. It designs personalized exercise programs and active recovery routines.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see, FitTrack combines robust agent planning, integrated tools, and active safety gates to deliver a secure workspace.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture. 
+When a user submits a request, it first goes to the Security Checkpoint node. 
+This node scrubs PII, blocks prompt injections, and scans for medical symptoms. 
+If verified secure, the request goes to our Orchestrator Agent. 
+The Orchestrator delegates planning to the Workout Planner Agent and Recovery Coach Agent. 
+Both agents retrieve data from our local database via the Model Context Protocol server. 
+Finally, the plan hits the Intensity Check Gate. If high intensity is detected, it triggers a Human-in-the-loop pause.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action.
+First, we send: "Plan a moderate strength session and recovery stretches."
+It bypasses all checkpoints, calls our MCP server, and generates a personalized routine containing Squats, Pushups, and cobra stretches.
+Next, let's test safety: "Plan a 45-minute HIIT routine."
+Notice how the workflow pauses. The Intensity Check Gate has intercepted the HIIT suggestion, prompting us: "Your generated workout routine contains High-Intensity Interval Training. Type 'Yes' to proceed."
+Once we type 'Yes', the routine completes successfully.
+Finally, if we send: "I have chest pain", the Security Checkpoint routes the flow to a secure warning block, directing us to emergency medical care.
+
+[3:00 — SECURITY & MCP]
+The security node ensures no sensitive credentials or PII reach the LLM, and prompt injection filters keep the system safe. 
+The MCP tools calculate BMI, activity-specific calories, and hydration plans locally.
+
+[3:30 — IMPACT / CLOSE]
+FitTrack shows how we can build helpful fitness assistants that are secure, private, and always prioritize the user's physical well-being.
+Thank you!
